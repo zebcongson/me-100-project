@@ -23,6 +23,10 @@ Files:
 7. Copy the subscription text the app shows. In Netlify add `PUSH_SUBSCRIPTION` = that text. Redeploy.
 8. In the app, open Send a test alert, enter your ALERT_SECRET, and send. Lock the phone first to test the background case.
 
+### Deploy Previews
+
+The alert function reads `ALERT_SECRET` at runtime. To test alerts on a Deploy Preview, make sure the variable is available to Functions in the Deploy Preview context. Changing the variable requires a new deploy. Use the preview URL for testing so the device doesn't send its test alert to production.
+
 ## ESP32 (MicroPython)
 ```python
 import urequests   # or: import requests
